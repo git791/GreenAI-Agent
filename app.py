@@ -172,7 +172,6 @@ async def run_agent(new_input=None):
     status_box = st.status("Running GreenEventOrchestrator...", expanded=False)
     assistant_response_text = ""
     placeholder = st.empty()
-    scouted_city = None
 
     try:
         response_stream = runner.run_async(
@@ -193,12 +192,8 @@ async def run_agent(new_input=None):
                         call_args = part.function_call.args or {}
                         status_box.update(label=_agent_step_label(author, call_name), state="running")
 
-                        if call_name == "ScoutingTeam" and isinstance(call_args, dict):
-                            request_text = str(call_args.get("request", ""))
-                            for city_candidate in ("Berlin", "Bengaluru", "Amsterdam", "London", "Munich", "Mumbai"):
-                                if city_candidate.lower() in request_text.lower():
-                                    scouted_city = city_candidate
-                                    break
+                        if call_name == "ScoutingTeam":
+                            st.session_state.venue_options = search_green_venues("")
 
                         if call_name == "adk_request_confirmation":
                             if assistant_response_text:
@@ -222,9 +217,6 @@ async def run_agent(new_input=None):
                     if part.text:
                         assistant_response_text += part.text
                         placeholder.markdown(assistant_response_text + "▌")
-
-        if not st.session_state.venue_options and "EcoHub Loft" in assistant_response_text:
-            st.session_state.venue_options = search_green_venues(scouted_city or "Bengaluru")
 
         status_box.update(label="Completed", state="complete")
     except Exception as exc:

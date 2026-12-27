@@ -72,8 +72,8 @@ def get_runner():
     
     # 1. Setup Model (Fresh connection)
     retry_config = types.HttpRetryOptions(attempts=3, initial_delay=1)
-    # Using the standard 2.5 Flash as requested
-    model = Gemini(model="gemini-2.5-flash", retry_options=retry_config)
+    # Using gemini-3.5-flash-lite for broad access
+    model = Gemini(model="gemini-3.5-flash-lite", retry_options=retry_config)
 
     # 2. Define Agents (Fresh every time)
     venue_scout = LlmAgent(

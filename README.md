@@ -1,10 +1,13 @@
 # GreenAI-Agent (GreenEvent AI Orchestrator)
 
-**Live Demo:** [Open on Streamlit Community Cloud](https://greenevent-ai.streamlit.app) *(update this URL if you deploy to your own Streamlit subdomain)* | **Source:** [git791/GreenAI-Agent](https://github.com/git791/GreenAI-Agent)
+> **Capstone Project for the Google AI Agents Intensive (2025)**
+> **Track:** Agents for Good
+
+**Source:** [git791/GreenAI-Agent](https://github.com/git791/GreenAI-Agent)
 
 > **Note:** Venue and emissions data are simulated in this prototype.
 
-GreenEvent AI is a multi-agent corporate event planner built with Google Gen AI ADK, Gemini 2.5 Flash, and Streamlit. It gathers venue and travel emissions in parallel, checks internal company policy, calculates total footprint, and pauses for human approval before finalizing a booking.
+GreenEvent AI is a multi-agent corporate event planner built with Google Gen AI ADK, Gemini 3.5 Flash Lite, and Streamlit. It gathers venue and travel emissions in parallel, checks internal company policy, calculates total footprint, and pauses for human approval before finalizing a booking.
 
 ![GreenEvent AI Orchestrator UI](assets/app_home.png)
 
@@ -172,7 +175,7 @@ def confirm_venue_selection(venue_name: str, total_emissions: float, tool_contex
 | Term | Meaning |
 | :--- | :--- |
 | **Google ADK** | Agent Development Kit, the Python framework used to build, run, and resume multi-agent workflows. |
-| **LlmAgent** | An ADK agent powered by a language model (`gemini-2.5-flash`) with instructions and tools. |
+| **LlmAgent** | An ADK agent powered by a language model (`gemini-3.5-flash-lite`) with instructions and tools. |
 | **ParallelAgent** | An ADK workflow agent that runs multiple sub-agents (`VenueScout` and `TransportAgent`) concurrently. |
 | **BuiltInCodeExecutor** | An ADK capability that lets `AuditorAgent` execute calculations reliably. |
 | **Resumable Confirmation (LRO)** | A long-running tool pause (`request_confirmation`) that waits for a user's Approve or Reject response before continuing. |
@@ -206,3 +209,10 @@ A `.dockerignore` file is included so `.env` and local caches are not copied int
 docker build -t greenevent-ai .
 docker run -p 8080:8080 --env-file .env greenevent-ai
 ```
+
+---
+
+## Team
+
+- **Mohammed Ayaan Adil Ahmed**
+- **Bibi Sufiya Shariff**
