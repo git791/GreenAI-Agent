@@ -3,7 +3,7 @@
 > **Capstone Project for the Google AI Agents Intensive (2025)**
 > **Track:** Agents for Good
 
-**Source:** [git791/GreenAI-Agent](https://github.com/git791/GreenAI-Agent)
+**Live Demo:** [Open on Streamlit Community Cloud](https://greenai-agent-pgttexvww7m2bpeschkc6n.streamlit.app/) | **Source:** [git791/GreenAI-Agent](https://github.com/git791/GreenAI-Agent)
 
 > **Note:** Venue and emissions data are simulated in this prototype.
 
